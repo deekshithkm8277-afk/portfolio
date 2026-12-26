@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio, resume, and bio-data of Deekshith K M, 5th Semester B.E. CSE Student at PESITM, Shivamogga." />
+  <title>Deekshith K M | Home</title>
+
+  <!-- Google Fonts: Poppins (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== Shared Header & Navigation ==================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Deekshith K M
+      </a>
+
+      <div class="nav-controls">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="primaryNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="biodata.html">Bio-data</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to Dark Mode">
+          <span aria-hidden="true">🌙</span> Dark
+        </button>
+
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="primaryNav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Main Content ==================== -->
+  <main>
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero-section fade-in" aria-labelledby="hero-heading">
+        <div class="hero-content">
+          <span class="hero-badge">VTU • 5th Semester B.E. CSE</span>
+          <h1 id="hero-heading" class="hero-title">Deekshith K M</h1>
+          <p class="hero-role">5th Semester B.E. CSE Student | Aspiring Software Developer</p>
+          <p class="hero-bio">
+            Motivated Computer Science &amp; Engineering undergraduate at PES Institute of Technology &amp; Management (PESITM), Shivamogga. Passionate about building clean, responsive web applications and solving real-world problems with efficient code.
+          </p>
+
+          <div class="hero-meta">
+            <span><strong>College:</strong> PESITM, Shivamogga (VTU)</span>
+            <span><strong>Location:</strong> Shivamogga, Karnataka, India</span>
+            <span><strong>Email:</strong> deekshith.km@example.com</span>
+          </div>
+
+          <!-- Quick Navigation Buttons -->
+          <div class="hero-actions">
+            <a href="resume.html" class="btn btn-primary">View Resume</a>
+            <a href="biodata.html" class="btn btn-accent">View Bio-data</a>
+            <a href="contact.html" class="btn btn-outline">Contact</a>
+          </div>
+        </div>
+
+        <!-- Profile Photo Placeholder (Replace initials div with an <img> tag when ready) -->
+        <div class="hero-photo-wrap">
+          <div class="profile-avatar" role="img" aria-label="Profile photo placeholder for Deekshith K M">
+            DKM
+          </div>
+          <p class="profile-caption">Profile Photo Placeholder</p>
+        </div>
+      </section>
+
+      <!-- Key Strengths / Highlights Section -->
+      <section aria-labelledby="highlights-heading" class="fade-in">
+        <div class="section-header">
+          <h2 id="highlights-heading">Core Strengths &amp; Focus Areas</h2>
+          <p class="section-subtitle">Key technical and interpersonal skills developed during my academic journey.</p>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="card highlight-card">
+            <div class="highlight-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Web Development</h3>
+            <p>
+              Designing semantic, responsive multi-page websites using HTML5, CSS3, JavaScript, and jQuery with clean layouts and accessibility in mind.
+            </p>
+          </article>
+
+          <article class="card highlight-card">
+            <div class="highlight-icon" aria-hidden="true">&#9881;</div>
+            <h3>Problem Solving</h3>
+            <p>
+              Strong foundation in Data Structures, Algorithms, and Object-Oriented Programming using C, C++, Java, and Python.
+            </p>
+          </article>
+
+          <article class="card highlight-card">
+            <div class="highlight-icon" aria-hidden="true">&#9733;</div>
+            <h3>Team Collaboration</h3>
+            <p>
+              Effective communicator and active team contributor across academic mini-projects, lab sessions, and peer code reviews.
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== Shared Footer ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Deekshith K M. All rights reserved.</p>
+      <p>PES Institute of Technology &amp; Management (PESITM), Shivamogga • VTU</p>
+    </div>
+  </footer>
+
+  <!-- jQuery CDN & Shared Script -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
