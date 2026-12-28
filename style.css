@@ -557,6 +557,11 @@ main {
   flex-shrink: 0;
 }
 
+a.meta-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
