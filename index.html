@@ -4,23 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Personal portfolio, resume, and bio-data of Deekshith K M, 5th Semester B.E. CSE Student at PESITM, Shivamogga." />
+  <meta name="theme-color" content="#0f4c5c" />
+
+  <!-- Open Graph / Link Preview Metadata -->
+  <meta property="og:title" content="Deekshith K M | Portfolio" />
+  <meta property="og:description" content="5th Semester B.E. CSE Student at PESITM, Shivamogga. Aspiring Software Developer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://deekshithkm.vercel.app/" />
+  <meta property="og:image" content="https://deekshithkm.vercel.app/assets/images/profile.jpg" />
+
   <title>Deekshith K M | Home</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c5c'/%3E%3Ccircle cx='50' cy='16' r='6' fill='%23e36414'/%3E%3Ctext x='30' y='43' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='26' font-weight='700'%3EDK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Prevent theme flash before stylesheet loads -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("deekshith_site_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Preload hero profile image for fast LCP -->
+  <link rel="preload" as="image" href="assets/images/profile.jpg" />
 
   <!-- Google Fonts: Poppins (Headings) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Shared Stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- ==================== Shared Header & Navigation ==================== -->
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="container navbar">
-      <a href="index.html" class="brand-logo">
+      <a href="index.html" class="brand-logo" aria-label="Deekshith K M Home">
         <span class="brand-dot" aria-hidden="true"></span>
-        Deekshith K M
+        <span>Deekshith K M</span>
       </a>
 
       <div class="nav-controls">
@@ -34,7 +60,8 @@
         </nav>
 
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to Dark Mode">
-          <span aria-hidden="true">🌙</span> Dark
+          <span aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
         </button>
 
         <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="primaryNav">
@@ -50,40 +77,110 @@
   <main>
     <div class="container">
       <!-- Hero Section -->
-      <section class="hero-section fade-in" aria-labelledby="hero-heading">
+      <section class="hero-section fade-in visible" aria-labelledby="hero-heading">
         <div class="hero-content">
-          <span class="hero-badge">VTU • 5th Semester B.E. CSE</span>
+          <span class="hero-badge">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            VTU • 5th Semester B.E. CSE
+          </span>
           <h1 id="hero-heading" class="hero-title">Deekshith K M</h1>
-          <p class="hero-role">5th Semester B.E. CSE Student | Aspiring Software Developer</p>
+          <p class="hero-role">5th Semester B.E. CSE Student <span class="role-sep" aria-hidden="true">|</span> Aspiring Software Developer</p>
           <p class="hero-bio">
             Motivated Computer Science &amp; Engineering undergraduate at PES Institute of Technology &amp; Management (PESITM), Shivamogga. Passionate about building clean, responsive web applications and solving real-world problems with efficient code.
           </p>
 
           <div class="hero-meta">
-            <span><strong>College:</strong> PESITM, Shivamogga (VTU)</span>
-            <span><strong>Location:</strong> Shivamogga, Karnataka, India</span>
-            <span><strong>Email:</strong> deekshith.km@example.com</span>
+            <span class="meta-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+              PESITM, Shivamogga (VTU)
+            </span>
+            <span class="meta-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Shivamogga, Karnataka, India
+            </span>
+            <span class="meta-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              deekshith.km@example.com
+            </span>
           </div>
 
           <!-- Quick Navigation Buttons -->
           <div class="hero-actions">
-            <a href="resume.html" class="btn btn-primary">View Resume</a>
-            <a href="biodata.html" class="btn btn-accent">View Bio-data</a>
-            <a href="contact.html" class="btn btn-outline">Contact</a>
+            <a href="resume.html" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              View Resume
+            </a>
+            <a href="biodata.html" class="btn btn-accent">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+              View Bio-data
+            </a>
+            <a href="contact.html" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Contact
+            </a>
+            <a href="https://github.com/deekshithkm8277-afk" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Visit Deekshith K M on GitHub">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              GitHub
+            </a>
           </div>
         </div>
 
-        <!-- Profile Photo Placeholder (Replace initials div with an <img> tag when ready) -->
+        <!-- Profile Photograph -->
         <div class="hero-photo-wrap">
-          <div class="profile-avatar" role="img" aria-label="Profile photo placeholder for Deekshith K M">
-            DKM
+          <div class="profile-ring">
+            <div class="profile-avatar">
+              <img
+                src="assets/images/profile.jpg"
+                alt="Portrait photograph of Deekshith K M"
+                width="600"
+                height="600"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+            <span class="profile-status-dot" aria-hidden="true" title="Computer Science &amp; Engineering Undergraduate"></span>
           </div>
-          <p class="profile-caption">Profile Photo Placeholder</p>
+          <p class="profile-caption">
+            <strong>Deekshith K M</strong>
+            <span>B.E. CSE • PESITM, Shivamogga</span>
+          </p>
         </div>
       </section>
 
+      <!-- Quick Snapshot Strip (Strictly from existing profile details) -->
+      <section class="snapshot-strip fade-in" aria-label="Academic Snapshot">
+        <div class="snapshot-item">
+          <span class="snapshot-value">5th Sem</span>
+          <span class="snapshot-label">B.E. Computer Science &amp; Engg.</span>
+        </div>
+        <div class="snapshot-item">
+          <span class="snapshot-value">2024 – 2028</span>
+          <span class="snapshot-label">PESITM, Shivamogga (VTU)</span>
+        </div>
+        <div class="snapshot-item">
+          <span class="snapshot-value">3+ Projects</span>
+          <span class="snapshot-label">Web &amp; Database Applications</span>
+        </div>
+        <div class="snapshot-item">
+          <span class="snapshot-value">3 Languages</span>
+          <span class="snapshot-label">English, Kannada &amp; Hindi</span>
+        </div>
+      </section>
+
+      <!-- About / Introduction Section -->
+      <section class="about-section card fade-in" aria-labelledby="about-heading">
+        <div class="section-header" style="margin-bottom: 1rem;">
+          <h2 id="about-heading">About Me</h2>
+          <p class="section-subtitle">A quick introduction to my academic background and engineering focus.</p>
+        </div>
+        <p class="about-text">
+          I am currently pursuing my Bachelor of Engineering in Computer Science &amp; Engineering at <strong>PES Institute of Technology &amp; Management (PESITM), Shivamogga</strong>, affiliated with <strong>Visvesvaraya Technological University (VTU)</strong>. I enjoy translating ideas into well-structured, responsive web interfaces while continuously strengthening my fundamentals in Data Structures, Algorithms, Object-Oriented Programming, and SQL databases.
+        </p>
+      </section>
+
       <!-- Key Strengths / Highlights Section -->
-      <section aria-labelledby="highlights-heading" class="fade-in">
+      <section aria-labelledby="highlights-heading" class="highlights-section fade-in">
         <div class="section-header">
           <h2 id="highlights-heading">Core Strengths &amp; Focus Areas</h2>
           <p class="section-subtitle">Key technical and interpersonal skills developed during my academic journey.</p>
@@ -121,8 +218,17 @@
   <!-- ==================== Shared Footer ==================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Deekshith K M. All rights reserved.</p>
-      <p>PES Institute of Technology &amp; Management (PESITM), Shivamogga • VTU</p>
+      <div class="footer-brand">
+        <p>&copy; 2026 <strong>Deekshith K M</strong>. All rights reserved.</p>
+        <p class="footer-sub">PES Institute of Technology &amp; Management (PESITM), Shivamogga • VTU</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/deekshithkm8277-afk" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
     </div>
   </footer>
 

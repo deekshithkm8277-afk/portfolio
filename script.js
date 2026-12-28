@@ -1,20 +1,23 @@
 /**
  * Shared JavaScript & jQuery Interactions
- * Project: Deekshith K M - Resume & Bio-data Website
+ * Project: Deekshith K M - Portfolio, Resume & Bio-data Website
  * Features:
- *   1. Active navigation link highlighting based on current page
+ *   1. Active navigation link highlighting (handles clean Vercel URLs)
  *   2. Dark / Light theme toggle persisted in localStorage
- *   3. Mobile hamburger menu toggle
- *   4. Smooth fade-in animations on page load and scroll
- *   5. Animated skill progress bars on resume.html
- *   6. Contact form validation and feedback toast on contact.html
+ *   3. Mobile hamburger menu toggle (with outside-click & Escape close)
+ *   4. Sticky header scroll state
+ *   5. Smooth fade-in animations on page load and scroll
+ *   6. Animated skill progress bars on resume.html
+ *   7. Print buttons for Resume and Bio-data
+ *   8. Contact form validation and feedback toast on contact.html
  */
 
 $(document).ready(function () {
   /* ------------------------------------------------------------
      1. Active Navigation Link Highlighting
      ------------------------------------------------------------ */
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  const rawPath = window.location.pathname.split("/").pop() || "index.html";
+  const currentPath = rawPath.includes(".") ? rawPath : `${rawPath}.html`;
 
   $(".nav-links a").each(function () {
     const linkHref = $(this).attr("href");
@@ -32,23 +35,24 @@ $(document).ready(function () {
   function applyTheme(theme) {
     if (theme === "dark") {
       $("html").attr("data-theme", "dark");
-      $themeBtn.html('<span aria-hidden="true">☀️</span> Light');
+      $themeBtn.html('<span aria-hidden="true">☀️</span><span class="theme-label">Light</span>');
       $themeBtn.attr("aria-label", "Switch to Light Mode");
     } else {
       $("html").removeAttr("data-theme");
-      $themeBtn.html('<span aria-hidden="true">🌙</span> Dark');
+      $themeBtn.html('<span aria-hidden="true">🌙</span><span class="theme-label">Dark</span>');
       $themeBtn.attr("aria-label", "Switch to Dark Mode");
     }
   }
 
-  // Load saved preference on startup
   const savedTheme = localStorage.getItem(THEME_KEY) || "light";
   applyTheme(savedTheme);
 
   $themeBtn.on("click", function () {
     const isDark = $("html").attr("data-theme") === "dark";
     const nextTheme = isDark ? "light" : "dark";
-    localStorage.setItem(THEME_KEY, nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch (e) {}
     applyTheme(nextTheme);
   });
 
@@ -58,41 +62,69 @@ $(document).ready(function () {
   const $menuToggle = $("#menuToggle");
   const $navLinks = $(".nav-links");
 
-  $menuToggle.on("click", function () {
-    $navLinks.toggleClass("open");
-    const isExpanded = $navLinks.hasClass("open");
-    $(this).attr("aria-expanded", isExpanded);
+  function closeMenu() {
+    $navLinks.removeClass("open");
+    $menuToggle.removeClass("is-active").attr("aria-expanded", "false");
+  }
+
+  $menuToggle.on("click", function (event) {
+    event.stopPropagation();
+    const willOpen = !$navLinks.hasClass("open");
+    $navLinks.toggleClass("open", willOpen);
+    $(this).toggleClass("is-active", willOpen).attr("aria-expanded", String(willOpen));
   });
 
   // Close mobile menu when a link is clicked
-  $navLinks.find("a").on("click", function () {
-    $navLinks.removeClass("open");
-    $menuToggle.attr("aria-expanded", "false");
+  $navLinks.find("a").on("click", closeMenu);
+
+  // Close mobile menu when clicking outside
+  $(document).on("click", function (event) {
+    if ($navLinks.hasClass("open") && !$(event.target).closest(".site-header").length) {
+      closeMenu();
+    }
+  });
+
+  // Close mobile menu on Escape key
+  $(document).on("keydown", function (event) {
+    if (event.key === "Escape" && $navLinks.hasClass("open")) {
+      closeMenu();
+      $menuToggle.trigger("focus");
+    }
   });
 
   /* ------------------------------------------------------------
-     4. Smooth Fade-In Animations on Load & Scroll
+     4. Sticky Header Scroll Shadow
+     ------------------------------------------------------------ */
+  const $siteHeader = $("#siteHeader");
+
+  function updateHeaderScroll() {
+    $siteHeader.toggleClass("scrolled", $(window).scrollTop() > 8);
+  }
+
+  updateHeaderScroll();
+  $(window).on("scroll", updateHeaderScroll);
+
+  /* ------------------------------------------------------------
+     5. Smooth Fade-In Animations on Load & Scroll
      ------------------------------------------------------------ */
   function revealVisibleElements() {
     const windowBottom = $(window).scrollTop() + $(window).height();
 
     $(".fade-in").each(function () {
       const elementTop = $(this).offset().top;
-      if (elementTop < windowBottom - 30) {
+      if (elementTop < windowBottom - 20) {
         $(this).addClass("visible");
       }
     });
   }
 
-  // Initial trigger on load, plus scroll listener
   revealVisibleElements();
   $(window).on("scroll", revealVisibleElements);
 
   /* ------------------------------------------------------------
-     5. Skill Bar Animation (resume.html)
+     6. Skill Bar Animation (resume.html)
      ------------------------------------------------------------ */
   if ($(".skill-fill").length > 0) {
-    // Small delay so the CSS width transition is clearly visible after page load
     setTimeout(function () {
       $(".skill-fill").each(function () {
         const targetPercent = $(this).data("percent");
@@ -102,25 +134,24 @@ $(document).ready(function () {
   }
 
   /* ------------------------------------------------------------
-     6. Print / Download Resume Button (resume.html)
+     7. Print / Download Buttons (resume.html & biodata.html)
      ------------------------------------------------------------ */
-  $("#printResumeBtn").on("click", function () {
+  $("#printResumeBtn, #printBiodataBtn").on("click", function () {
     window.print();
   });
 
   /* ------------------------------------------------------------
-     7. Contact Form Validation & Submission (contact.html)
+     8. Contact Form Validation & Submission (contact.html)
      ------------------------------------------------------------ */
   const $contactForm = $("#contactForm");
 
   if ($contactForm.length > 0) {
     $contactForm.on("submit", function (event) {
-      event.preventDefault(); // Prevent page reload
+      event.preventDefault();
 
       let isValid = true;
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      // Helper to show or clear field errors
       function validateField($input, condition, errorMsg) {
         const $errorEl = $input.siblings(".error-text");
         if (!condition) {
@@ -153,14 +184,12 @@ $(document).ready(function () {
 
         $contactForm[0].reset();
 
-        // Automatically hide toast after 6 seconds
         setTimeout(function () {
           $("#toastMessage").fadeOut(400);
         }, 6000);
       }
     });
 
-    // Clear error state as user types
     $contactForm.find(".form-control").on("input", function () {
       $(this).removeClass("input-error");
       $(this).siblings(".error-text").hide();
